@@ -246,12 +246,14 @@ return [
     ])->toArray(),
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | SEO
-    |--------------------------------------------------------------------------
-    */
+  /*
+|--------------------------------------------------------------------------
+| SEO
+|--------------------------------------------------------------------------
+*/
+'title'       => 'IMOVIKO | Immobilier de loisirs & Résidences clés en main',
 'description' => 'IMOVIKO réinvente votre façon de vivre et d\'investir dans l\'immobilier de loisirs, en vous proposant des résidences modernes, confortables et clés en main pour vos projets de vie et de vacances.',
-    'author' => 'IMOVIKO',
+'author'      => 'IMOVIKO',
+'keywords'    => 'immobilier de loisirs, résidences secondaires, investissement locatif, résidences clés en main, vacances, hébergement moderne, villas de loisirs, appartements vacances',
 
 ];

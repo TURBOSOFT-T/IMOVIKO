@@ -21,7 +21,7 @@ class Devise extends Component
      */
     public function render(): View|Closure|string
     {
-        $devise = "€";
+        $devise = "FCFA";
         
         return view('components.devise', ['devise' => $devise]);
     }
