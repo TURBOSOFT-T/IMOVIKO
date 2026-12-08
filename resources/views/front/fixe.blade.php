@@ -408,7 +408,7 @@ $currentLocale = app()->getLocale();
 
 
     .nav-brand:hover img {
-        transform: scale(1.6);
+        transform: scale(2);
     }
 
 
