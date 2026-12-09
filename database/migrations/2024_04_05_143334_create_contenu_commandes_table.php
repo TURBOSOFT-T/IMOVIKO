@@ -20,7 +20,7 @@ return new class extends Migration
              $table->unsignedBigInteger('commercial_id')->nullable();
             $table->enum("type",["produit","pack"])->default("produit");
             $table->integer("quantite")->nullable();
-        
+         $table->integer('benefice')->default(0);
             $table->integer('prix_unitaire')->nullable();
             $table->integer('prix')->nullable();
            
