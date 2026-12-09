@@ -19,7 +19,7 @@ $currentLocale = app()->getLocale();
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>IMOVIKO</title>
     <meta name="robots" content="noindex, follow" />
-    <meta name="description" content="Mobil-Home réinvente votre façon de vivre et d'investir dans l'immobilier de loisirs, en vous proposant des résidences modernes, confortables et clés en main pour vos projets de vie et de vacances.">
+    <meta name="description" content="IMOVIKO réinvente votre façon de vivre et d'investir dans l'immobilier de loisirs, en vous proposant des résidences modernes, confortables et clés en main pour vos projets de vie et de vacances.">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="{{ Storage::url($config->icon ?? ' ') }}">

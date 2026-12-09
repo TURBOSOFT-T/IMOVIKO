@@ -61,7 +61,7 @@
        
         
         <p>
-            {{ \App\Helpers\TranslationHelper::TranslateText('Mobil-Home réinvente votre façon de vivre et d\'investir dans l\'immobilier de loisirs, en vous proposant des résidences modernes, confortables et clés en main pour vos projets de vie et de vacances.
+            {{ \App\Helpers\TranslationHelper::TranslateText('IMOVIKO réinvente votre façon de vivre et d\'investir dans l\'immobilier de loisirs, en vous proposant des résidences modernes, confortables et clés en main pour vos projets de vie et de vacances.
             ') }}
         </p>
 
