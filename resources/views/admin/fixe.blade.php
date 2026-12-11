@@ -137,57 +137,10 @@ $config = DB::table('configs')->select('icon', 'logo')->first();
                 </li>
                 @endcan
                 <li class="menu-label">Web Apps</li>
-                @can('category_view')
-                <li>
-                    <a href="javascript:;" class="has-arrow">
-                        <div class="parent-icon icon-color-3"> <i class="ri-layout-grid-line"></i>
+              
 
-                        </div>
-                        <div class="menu-title">
-                            Categories
-                        </div>
-                    </a>
-                    <ul>
-                        <li>
-                            <a href="{{ route('categories') }}">
-                                <i class="bx bx-right-arrow-alt"></i>
-                                Liste des categories
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('category.add') }}">
-                                <i class="bx bx-right-arrow-alt"></i>
-                                Créer une categorie
-                            </a>
-                        </li>
-
-
-                    </ul>
-                </li>
-                @endcan
-
-                <li>
-                    <a href="{{ route('sous_categories') }}">
-                        <div class="parent-icon icon-color-3"> <i class="ri-list-ordered"></i>
-                        </div>
-                        <div class="menu-title">
-                            Les rayons
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('familles') }}">
-                        <div class="parent-icon icon-color-3"> <i class="ri-boxing-fill"></i>
-                        </div>
-                        <div class="menu-title">
-                            Les familles
-                        </div>
-                    </a>
-                </li>
-
+             
             
-
-
 
                 @can('product_view')
                 <li>

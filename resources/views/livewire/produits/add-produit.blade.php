@@ -117,26 +117,14 @@
                         @enderror
                     </div>
 
-                    <div class="row">
-                        <div class="col-sm-6 mb-3">
-                            <label for="category_id">Catégorie</label>
-                            <select id="category_id" wire:model="category_id" wire:change="loadSubCategories" class="form-control @error('category_id') is-invalid @enderror">
-                                <option value="">Choisir une catégorie</option>
-                                @foreach ($categories as $cat)
-                                <option value="{{ $cat->id }}">{{ $cat->nom }}</option>
-                                @endforeach
-                            </select>
-                            @error('category_id')
-                            <span class="text-danger small">{{ $message }}</span>
-                            @enderror
-                        </div>
+                    
+                </div>
 
-                        <div class="col-sm-6 mb-3">
-                            <label for="sub_category">Sous-catégorie :</label>
-                            <select id="sub_category" wire:model="sous_categorie_id" wire:change="loadFamilles" class="form-control @error('sous_categorie_id') is-invalid @enderror">
-                                <option value="">Choisir une sous-catégorie</option>
-                                @foreach ($sous_categories as $cat)
-                                <option value="{{ $cat->id }}">{{ $cat->nom }}</option>
+                <div class="col-sm-4">
+                    <div class="mb-3">
+                        <label for="">Photo d'illustration</label>
+                        <div class="preview-produit-illustration" onclick="preview_illustration('new-prosduit')">
+                            @if ($produit)
                                 @endforeach
                             </select>
                             @error('sous_categorie_id')
@@ -144,18 +132,7 @@
                             @enderror
                         </div>
 
-                        <div class="col-sm-6 mb-3">
-                            <label for="famille">Famille :</label>
-                            <select id="famille" wire:model="famille_id" class="form-control @error('famille_id') is-invalid @enderror">
-                                <option value="">Choisir une famille</option>
-                                @foreach ($familles as $cat)
-                                <option value="{{ $cat->id }}">{{ $cat->nom }}</option>
-                                @endforeach
-                            </select>
-                            @error('famille_id')
-                            <span class="text-danger small">{{ $message }}</span>
-                            @enderror
-                        </div>
+                       
 
                      
 
