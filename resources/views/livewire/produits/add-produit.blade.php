@@ -117,22 +117,10 @@
                         @enderror
                     </div>
 
+                    <div class="row">
                     
-                </div>
-
-                <div class="col-sm-4">
-                    <div class="mb-3">
-                        <label for="">Photo d'illustration</label>
-                        <div class="preview-produit-illustration" onclick="preview_illustration('new-prosduit')">
-                            @if ($produit)
-                                @endforeach
-                            </select>
-                            @error('sous_categorie_id')
-                            <span class="text-danger small">{{ $message }}</span>
-                            @enderror
-                        </div>
-
                        
+                    
 
                      
 
