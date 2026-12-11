@@ -127,14 +127,14 @@ class DatabaseSeeder extends Seeder
 
         // Créer un administrateur directement après la création de la table
         $user = new User();
-        $user->nom = ' IMOVIKO';
-        $user->prenom = 'IMOVIKO';
-        $user->email = 'admin@gmail.com';
+        $user->nom = 'yahedjo';
+        $user->prenom = 'Joel';
+        $user->email = 'Joelsidji@gmail.com';
         $user->role = "admin";
         $user->adresse = '123 rue de la paix';
-        $user->phone = '655262413';
+        $user->phone = '676451540';
         $user->code_postal = '75000';
-        $user->password = Hash::make('655262413');
+        $user->password = Hash::make('123456789');
         $user->save();
 
 
@@ -168,7 +168,7 @@ class DatabaseSeeder extends Seeder
 $cat = new config();
 $cat->frais = '0';
 $cat->description = 'IMOVIKO réinvente votre façon de vivre et d\'investir dans l\'immobilier de loisirs, en vous proposant des résidences modernes, confortables et clés en main pour vos projets de vie et de vacances.';
-$cat->telephone = '672959424';
+$cat->telephone = '676451540';
 $cat->email = 'contact@imoviko.com'; // À remplacer par contact@imoviko.com dès que votre domaine est configuré
 $cat->addresse = 'Carrefour Orly, Rue des Pavés BM, YAOUNDE, CAMEROUN, 8954';
 
