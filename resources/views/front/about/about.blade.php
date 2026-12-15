@@ -38,7 +38,7 @@
                     .about-hero-img {
                         width: 100%;
                         height: auto;
-                        max-height: 450px;
+                        max-height: 200px;
                         /* Limite la hauteur maximale pour garder un rendu équilibré */
                         object-fit: cover;
                         /* Remplit le cadre proprement sans déformer l'image */
