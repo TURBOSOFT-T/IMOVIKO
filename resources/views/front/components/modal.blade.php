@@ -17,7 +17,7 @@
                                     <div class="shop-details-tab-img product-img--main" id="zoomContaine" data-scale="1.4" style="overflow: hidden; position: relative;">
 
 
-                                        <img id="mainImage" src="{{ Storage::url($produit->photo) }}" height="300" width="300" alt="Product image" style="transition: transform 0.3s ease;" />
+                                        <img id="mainImage" src="{{ Storage::url($produit->photo) }}" height="400" width="400" alt="Product image" style="transition: transform 0.3s ease;" />
 
                                         @if ($produit->new)
                                         <span class="badge-new">NEW</span>
