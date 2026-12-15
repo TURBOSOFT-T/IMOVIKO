@@ -117,7 +117,7 @@
             <div class="row align-items-center mb--80 mb_sm--60">
                 <div class="col-lg-5">
                     <div class="about-thumbnail">
-                        <img src="{{ Storage::url($config->image_apropos2) }}" alt="about">
+                        <img src="{{ Storage::url($config->image_apropos1) }}" alt="about">
                     </div>
                 </div>
                 <div class="col-lg-7">
