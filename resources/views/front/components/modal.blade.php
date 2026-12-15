@@ -155,4 +155,21 @@
             </div>
         </div>
     </div>
+
+    <script>
+    function changeMainImage(element) {
+        const mainImage = document.getElementById('mainImage');
+
+        if (!mainImage || !element) return;
+
+        mainImage.src = element.src;
+
+        // Gestion de la miniature active
+        document.querySelectorAll('.product-thumbnail').forEach(img => {
+            img.style.border = '1px solid #ddd';
+        });
+
+        element.style.border = '2px solid #3577f0';
+    }
+</script>
 </div>
