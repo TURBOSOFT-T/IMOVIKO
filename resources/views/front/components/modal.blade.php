@@ -17,9 +17,13 @@
                                     <div class="shop-details-tab-img product-img--main" id="zoomContaine" data-scale="1.4" style="overflow: hidden; position: relative;">
 
 
-                                        <img id="mainImage" src="{{ Storage::url($produit->photo) }}" height="400" width="400" alt="Product image" style="transition: transform 0.3s ease;" />
-
-                                        @if ($produit->new)
+                                      <img id="mainImage-{{ $produit->id }}"
+     src="{{ Storage::url($produit->photo) }}"
+     alt="{{ $produit->nom }}"
+     loading="lazy"
+     decoding="async"
+     class="img-fluid w-100"
+     style="max-height: 400px; object-fit: cover; border-radius: 8px; transition: transform 0.3s ease;" />   @if ($produit->new)
                                         <span class="badge-new">NEW</span>
                                         @endif
                                         @if ($produit->vendus_sum_quantite > 0)
@@ -34,14 +38,37 @@
                                 </div>
                                 <br><br>
 
-                                <div class="nav nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                    @foreach (json_decode($produit->photos) ?? [] as $image)
-                                    <div class="slider__item">
-                                        <img onclick="changeMainImage('{{ Storage::url($image) }}')" src="{{ Storage::url($image) }}" width="100" height="100" style="border-radius: 8px;" alt="Additional product image" />
-                                    </div>
-                                    @endforeach
+                              @php
+    $gallery = is_string($produit->photos)
+        ? (json_decode($produit->photos, true) ?? [])
+        : (is_array($produit->photos) ? $produit->photos : []);
+@endphp
 
-                                </div>
+@if (!empty($gallery))
+    <div class="nav nav-pills mt-3 d-flex flex-wrap gap-2" id="v-pills-tab-{{ $produit->id }}" role="tablist">
+        @foreach ($gallery as $image)
+            @if (!empty($image))
+                @php
+                    $imgUrl = \Illuminate\Support\Str::startsWith($image, ['http://', 'https://', '/storage/', 'storage/'])
+                        ? (\Illuminate\Support\Str::startsWith($image, 'storage/') ? asset($image) : $image)
+                        : \Illuminate\Support\Facades\Storage::url($image);
+                @endphp
+                <div class="slider__item">
+                    <img
+                        src="{{ $imgUrl }}"
+                        alt="{{ $produit->nom }} - {{ \App\Helpers\TranslationHelper::TranslateText('Aperçu') }} {{ $loop->iteration }}"
+                        width="80"
+                        height="80"
+                        loading="lazy"
+                        decoding="async"
+                        onclick="changeMainImage('{{ $produit->id }}', '{{ $imgUrl }}')"
+                        style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer;"
+                    />
+                </div>
+            @endif
+        @endforeach
+    </div>
+@endif
                             </div>
                         </div>
 
