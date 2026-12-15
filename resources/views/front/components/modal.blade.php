@@ -17,17 +17,15 @@
                                     <div class="shop-details-tab-img product-img--main" id="zoomContaine" data-scale="1.4" style="overflow: hidden; position: relative;">
 
 
-                                        <img id="mainImage" src="{{ Storage::url($produit->photo) }}" height="600" width="700" alt="Product image" style="transition: transform 0.3s ease;" />
-
+                                             <img id="mainImage"
+             src="{{ Storage::url($produit->photo) }}"
+             class="img-fluid"
+             style="width: 400%; height: 400px; object-fit: contain;"
+             alt="{{ $produit->nom }}">
                                         @if ($produit->new)
                                         <span class="badge-new">NEW</span>
                                         @endif
-                                        @if ($produit->vendus_sum_quantite > 0)
-                                        <span class="badge-sold">
-                                            {{ $produit->vendus_sum_quantite }}
-                                            {{ \App\Helpers\TranslationHelper::TranslateText('Vendu(s)') }}
-                                        </span>
-                                        @endif
+                                        
                                     </div>
 
 
