@@ -145,63 +145,62 @@
                 <div class="single-product-thumb">
                     <div class="row">
                         <div class="col-lg-7 mb--40">
-                            <div class="shop-details-img">
-                                <div class="tab-content" id="v-pills-tabContent-{{ $produit->id }}">
-                                    <div class="shop-details-tab-img product-img--main"
-                                         id="zoomContaine-{{ $produit->id }}"
-                                         data-scale="1.4"
-                                         style="overflow: hidden; position: relative;">
+                           <div class="shop-details-img">
 
-                                        <img id="mainImage-{{ $produit->id }}"
-                                             src="{{ Storage::url($produit->photo) }}"
-                                             alt="{{ $produit->nom }}"
-                                             loading="lazy"
-                                             decoding="async"
-                                             class="img-fluid w-100"
-                                             style="max-height: 400px; object-fit: contain; border-radius: 8px; transition: transform 0.3s ease;" />
+    {{-- Image principale --}}
+    <div class="product-img--main"
+         style="overflow: hidden; position: relative; text-align: center;">
 
-                                        @if ($produit->new)
-                                            <span class="badge-new">NEW</span>
-                                        @endif
+        <img id="mainImage"
+             src="{{ Storage::url($produit->photo) }}"
+             class="img-fluid"
+             style="width: 100%; height: 400px; object-fit: contain;"
+             alt="{{ $produit->nom }}">
 
-                                        @if ($produit->vendus_sum_quantite > 0)
-                                            <span class="badge-sold">
-                                                {{ $produit->vendus_sum_quantite }}
-                                                {{ \App\Helpers\TranslationHelper::TranslateText('Vendu(s)') }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
+        @if ($produit->new)
+            <span class="badge-new">NEW</span>
+        @endif
 
-                                @php
-                                    $photos = is_string($produit->photos)
-                                        ? (json_decode($produit->photos, true) ?? [])
-                                        : (is_array($produit->photos) ? $produit->photos : []);
+        @if ($produit->vendus_sum_quantite > 0)
+            <span class="badge-sold">
+                {{ $produit->vendus_sum_quantite }}
+                {{ \App\Helpers\TranslationHelper::TranslateText('Vendu(s)') }}
+            </span>
+        @endif
+    </div>
 
-                                    $images = array_values(array_unique(array_filter(array_merge(
-                                        [$produit->photo],
-                                        $photos
-                                    ))));
-                                @endphp
+    {{-- Galerie des autres images --}}
+    @php
+        $photos = is_string($produit->photos)
+            ? json_decode($produit->photos, true)
+            : $produit->photos;
 
-                                @if (count($images) > 1)
-                                    <div class="product-thumbnails d-flex flex-wrap gap-2 mt-3" id="v-pills-tab-{{ $produit->id }}" role="tablist">
-                                        @foreach ($images as $image)
-                                            <div class="thumbnail-item">
-                                                <img
-                                                    src="{{ Storage::url($image) }}"
-                                                    data-product-id="{{ $produit->id }}"
-                                                    onclick="changeMainImage(this)"
-                                                    class="product-thumbnail product-thumbnail-{{ $produit->id }}"
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    style="width: 80px; height: 80px; object-fit: contain; border: {{ $loop->first ? '2px solid #3577f0' : '1px solid #ddd' }}; border-radius: 8px; padding: 3px; cursor: pointer;"
-                                                    alt="{{ $produit->nom }}">
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                @endif
-                            </div>
+        $photos = is_array($photos) ? $photos : [];
+
+        $images = array_unique(array_filter(array_merge(
+            [$produit->photo],
+            $photos
+        )));
+    @endphp
+
+    @if(count($images) > 1)
+        <div class="product-thumbnails d-flex flex-wrap gap-2 mt-3">
+
+            @foreach($images as $image)
+                <div class="thumbnail-item">
+                    <img
+                        src="{{ Storage::url($image) }}"
+                        onclick="changeMainImage(this)"
+                        class="product-thumbnail"
+                        style="width: 80px; height: 80px; object-fit: contain; border: 1px solid #ddd; border-radius: 8px; padding: 3px; cursor: pointer;"
+                        alt="{{ $produit->nom }}">
+                </div>
+            @endforeach
+
+        </div>
+    @endif
+
+</div>
                         </div>
 
                         <div class="col-lg-5 mb--40">
