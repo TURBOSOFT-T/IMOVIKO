@@ -1,12 +1,20 @@
 {
+  "node_modules/workbox-window/build/workbox-window.prod.es5.mjs": {
+    "file": "assets/workbox-window.prod.es5-9c8e3b02.js",
+    "isDynamicEntry": true,
+    "src": "node_modules/workbox-window/build/workbox-window.prod.es5.mjs"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-D_f84DVn.css",
-    "src": "resources/css/app.css",
-    "isEntry": true
+    "file": "assets/app-7b0eec1c.css",
+    "isEntry": true,
+    "src": "resources/css/app.css"
   },
   "resources/js/app.js": {
-    "file": "assets/app-mqEmiGqA.js",
-    "src": "resources/js/app.js",
-    "isEntry": true
+    "dynamicImports": [
+      "node_modules/workbox-window/build/workbox-window.prod.es5.mjs"
+    ],
+    "file": "assets/app-af7ec816.js",
+    "isEntry": true,
+    "src": "resources/js/app.js"
   }
 }

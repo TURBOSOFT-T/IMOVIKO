@@ -69,6 +69,21 @@ $produit = DB::table('produits')->get();
 </style>
 <main class="main-wrapper">
 
+<div id="pwa-install-box" style="display:none; position:fixed; bottom:20px; left:15px; right:15px; background:white; padding:18px; border-radius:12px; box-shadow:0 4px 20px #0002; z-index:9999;">
+    <strong>Installer IMOVIKO</strong>
+    <p>Ajoutez IMOVIKO à votre écran d'accueil pour y accéder facilement.</p>
+
+    <button id="pwa-install-btn">
+        Installer
+    </button>
+
+    <button id="pwa-close-btn">
+        Plus tard
+    </button>
+</div>
+
+
+
 
     @include('front.components.banner')
     
@@ -84,6 +99,45 @@ $produit = DB::table('produits')->get();
 
 </main>
 
+<script>
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+
+    deferredPrompt = event;
+
+    if (!localStorage.getItem('pwa-dismissed')) {
+        document.getElementById('pwa-install-box').style.display = 'block';
+    }
+});
+
+document.getElementById('pwa-install-btn')
+    .addEventListener('click', async () => {
+
+        if (!deferredPrompt) return;
+
+        deferredPrompt.prompt();
+
+        const result = await deferredPrompt.userChoice;
+
+        if (result.outcome === 'accepted') {
+            document.getElementById('pwa-install-box').style.display = 'none';
+        }
+
+        deferredPrompt = null;
+    });
+
+document.getElementById('pwa-close-btn')
+    .addEventListener('click', () => {
+        document.getElementById('pwa-install-box').style.display = 'none';
+        localStorage.setItem('pwa-dismissed', '1');
+    });
+
+window.addEventListener('appinstalled', () => {
+    document.getElementById('pwa-install-box').style.display = 'none';
+});
+</script>
 
 
 
