@@ -31,36 +31,45 @@
     </div>
 
     {{-- Galerie des autres images --}}
-    @php
-        $photos = is_string($produit->photos)
-            ? json_decode($produit->photos, true)
-            : $produit->photos;
+  @php
+    $photos = is_string($produit->photos)
+        ? json_decode($produit->photos, true)
+        : $produit->photos;
 
-        $photos = is_array($photos) ? $photos : [];
+    $photos = is_array($photos) ? $photos : [];
 
-        $images = array_unique(array_filter(array_merge(
-            [$produit->photo],
-            $photos
-        )));
-    @endphp
+    // Ajouter uniquement les images supplémentaires
+    $images = [];
 
-    @if(count($images) > 1)
-        <div class="product-thumbnails d-flex flex-wrap gap-2 mt-3">
+    foreach ($photos as $image) {
+        if (!empty($image)) {
+            $images[] = $image;
+        }
+    }
 
-            @foreach($images as $image)
-                <div class="thumbnail-item">
-                    <img
-                        src="{{ Storage::url($image) }}"
-                        onclick="changeMainImage(this)"
-                        class="product-thumbnail"
-                        style="width: 80px; height: 80px; object-fit: contain; border: 1px solid #ddd; border-radius: 8px; padding: 3px; cursor: pointer;"
-                        alt="{{ $produit->nom }}">
-                </div>
-            @endforeach
+    // Supprimer les doublons
+    $images = array_unique($images);
 
-        </div>
-    @endif
+    // Ajouter la photo principale uniquement si elle n'existe pas
+    if (!in_array($produit->photo, $images)) {
+        array_unshift($images, $produit->photo);
+    }
+@endphp
 
+   @if(count($images) > 1)
+    <div class="product-thumbnails d-flex flex-wrap gap-2 mt-3">
+        @foreach($images as $image)
+            <img
+                src="{{ Storage::url($image) }}"
+                onclick="changeMainImage(this)"
+                class="product-thumbnail"
+                style="width:80px;height:80px;object-fit:contain;
+                       border:1px solid #ddd;border-radius:8px;
+                       padding:3px;cursor:pointer;"
+                alt="{{ $produit->nom }}">
+        @endforeach
+    </div>
+@endif
 </div>
                         </div>
 
