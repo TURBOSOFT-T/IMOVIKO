@@ -11,29 +11,27 @@
                     <div class="row">
                         <div class="col-lg-7 mb--40">
 
-                            <div class="shop-details-img">
-                                <div class="tab-content" id="v-pills-tabContent">
+                          <div class="shop-details-img">
 
-                                    <div class="shop-details-tab-img product-img--main" id="zoomContaine" data-scale="1.4" style="overflow: hidden; position: relative;">
+    {{-- Image principale --}}
+    <div class="product-img--main"
+         style="overflow: hidden; position: relative; text-align: center;">
 
-
-                                             <img id="mainImage"
+        <img id="mainImage"
              src="{{ Storage::url($produit->photo) }}"
              class="img-fluid"
-             style="width: 400%; height: 400px; object-fit: contain;"
+             style="width: 100%; height: 400px; object-fit: contain;"
              alt="{{ $produit->nom }}">
-                                        @if ($produit->new)
-                                        <span class="badge-new">NEW</span>
-                                        @endif
-                                        
-                                    </div>
 
+        @if ($produit->new)
+            <span class="badge-new">NEW</span>
+        @endif
 
-                                </div>
-                                <br><br>
+       
+    </div>
 
-                                <div class="nav nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                    @php
+    {{-- Galerie des autres images --}}
+    @php
         $photos = is_string($produit->photos)
             ? json_decode($produit->photos, true)
             : $produit->photos;
@@ -63,8 +61,7 @@
         </div>
     @endif
 
-                                </div>
-                            </div>
+</div>
                         </div>
 
                         <div class="col-lg-5 mb--40">
@@ -152,6 +149,7 @@
                 </div>
             </div>
         </div>
+
         <script>
     function changeMainImage(element) {
         const mainImage = document.getElementById('mainImage');
